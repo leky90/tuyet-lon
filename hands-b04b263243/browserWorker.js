@@ -19,8 +19,7 @@ const prepare = async ({ wasm, model }       )                => {
     // The CPU does this in a few milliseconds and leaves the GPU to the mountain.
     baseOptions: { modelAssetBuffer: model, delegate: 'CPU' },
     runningMode: 'VIDEO',
-    // One finger is enough, and looking for a second hand would cost time in every frame.
-    numHands: 1,
+    numHands: 2,
     minHandDetectionConfidence: 0.5,
     minHandPresenceConfidence: 0.5,
     minTrackingConfidence: 0.5,
