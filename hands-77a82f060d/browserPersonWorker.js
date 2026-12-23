@@ -12,7 +12,7 @@ const maskOf = (segmenter                , picture           )       => {
   try {
     // One mask means "person"; with one mask per class the person comes last.
     const mask = result.confidenceMasks?.at(-1);
-    if (!mask) throw new Error('Bộ tách nền không trả về mặt nạ.');
+    if (!mask) throw new Error('hands.noMask');
     const shares = mask.getAsFloat32Array();
     const data = new Uint8Array(shares.length);
     for (let i = 0; i < shares.length; i++) data[i] = shares[i] * 255;

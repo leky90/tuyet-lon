@@ -50,7 +50,7 @@ export class FrameReader {
     const width = Math.min(this.wanted, 480);
     const height = Math.round((width * frame.displayHeight) / frame.displayWidth);
     if (this.context?.canvas.height !== height) this.context = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
-    if (!this.context) throw new Error('Không đọc được khung hình camera.');
+    if (!this.context) throw new Error('camera.unreadable');
     this.context.drawImage(frame, 0, 0, width, height);
     return { data: this.context.getImageData(0, 0, width, height).data, width, height };
   }

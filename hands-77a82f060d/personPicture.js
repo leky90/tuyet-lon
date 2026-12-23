@@ -29,7 +29,7 @@ export const servePictures = (scope             , findPerson                    
     try {
       const picture = await reader.read(frame);
       const mask = await findPerson(picture);
-      if (mask.data.length === 0 || mask.data.length !== mask.width * mask.height) throw new Error('Bộ tách nền không trả về mặt nạ.');
+      if (mask.data.length === 0 || mask.data.length !== mask.width * mask.height) throw new Error('hands.noMask');
       const first = steady.length !== mask.data.length;
       if (first) steady = new Uint8Array(mask.data.length);
       steadyMask(steady, mask.data, first);

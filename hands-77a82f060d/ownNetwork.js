@@ -7,5 +7,5 @@ export const guardFetch = (real              , origin        )               =>
     const address = new URL(input instanceof Request ? input.url : String(input), origin);
     // The origin of a blob: address is that of the page that made it.
     const own = (address.protocol === 'https:' || address.protocol === 'http:' || address.protocol === 'blob:') && address.origin === origin;
-    return own ? real(input, init) : Promise.reject(new TypeError(`Game không gửi gì tới ${address.host || address.protocol}`));
+    return own ? real(input, init) : Promise.reject(new TypeError(`The game sends nothing to ${address.host || address.protocol}`));
   };

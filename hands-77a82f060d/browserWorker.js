@@ -29,7 +29,7 @@ const prepare = async ({ wasm, model }       )                => {
 const track = (frame            )       => {
   const started = performance.now();
   try {
-    if (!landmarker) throw new Error('Bộ nhận diện tay chưa sẵn sàng.');
+    if (!landmarker) throw new Error('hands.notReady');
     const hands = toRawHands(landmarker.detectForVideo(frame, now()));
     const spent = performance.now() - started;
     scope.postMessage({ hands, readMs: 0, visionMs: spent, totalMs: spent });
